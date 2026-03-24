@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const { getTurfReviews, createReview, deleteReview, quickReview, reviewForm } = require('../controllers/reviewController');
+const { protect } = require('../middleware/auth');
+
+router.get('/review-form', reviewForm);
+router.get('/quick', quickReview);
+router.get('/turf/:turfId', getTurfReviews);
+router.post('/', protect, createReview);
+router.delete('/:id', protect, deleteReview);
+
+module.exports = router;
